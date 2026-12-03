@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101010" />
+  <meta name="description" content="TUKATE LEO — Kwani siii hudu? Meet people, find your people and discover what's happening." />
+  <title>TUKATE LEO — Kwani siii hudu?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="ageGate" class="age-gate">
+    <div class="age-card">
+      <div class="brand-mark">TL<span>.</span></div>
+      <p class="eyebrow">WELCOME TO THE COMMUNITY</p>
+      <h1>KWANI SIII <span>HUDU?</span></h1>
+      <p class="muted">TUKATE LEO is a community for adults aged 18 and over. Confirm your age to continue.</p>
+      <label class="check-row"><input type="checkbox" id="ageConfirm"> <span>I confirm that I am 18 years old or older.</span></label>
+      <button class="btn btn-primary btn-wide" id="enterSite" disabled>ENTER TUKATE LEO <span>↗</span></button>
+      <p class="tiny muted">By continuing, you agree to use the community respectfully and follow its safety guidelines.</p>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="home"><span class="brand-icon">TL</span><span>TUKATE <b>LEO.</b><small>KWANI SIII HUDU?</small></span></a>
+      <div class="sidebar-label">MENU</div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Home</button>
+        <button class="nav-link" data-view="discover"><span>◎</span> Discover people</button>
+        <button class="nav-link" data-view="events"><span>▦</span> Events & plans</button>
+        <button class="nav-link" data-view="messages"><span>▤</span> Messages <i class="nav-dot"></i></button>
+        <button class="nav-link" data-view="saved"><span>♡</span> Saved</button>
+      </nav>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="side-nav">
+        <button class="nav-link" data-view="profile"><span>◉</span> My profile</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings & safety</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar avatar-orange">BI</div><div><b id="sidebarName">Ben</b><small>Community member</small></div><button class="icon-btn" data-view="profile" aria-label="Open profile">···</button></div>
+        <button class="text-button" id="signOut">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-brand" data-view="home">TUKATE <b>LEO.</b></button>
+        <div class="search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search people, plans and interests..." /></div>
+        <div class="top-actions"><button class="btn btn-outline btn-small" id="signInOpen">Sign in</button><button class="icon-btn notification-btn" id="notificationsBtn" aria-label="Notifications">♧<i></i></button><button class="avatar avatar-small avatar-orange" data-view="profile" aria-label="My profile">BI</button></div>
+      </header>
+
+      <div class="content-grid">
+        <section class="main-content">
+          <div class="view active" id="view-home">
+            <section class="welcome-banner">
+              <div><p class="eyebrow">YOUR CITY. YOUR PEOPLE. YOUR MOMENT.</p><h1>Good people.<br><span>Better plans.</span></h1><p>Meet people, share your vibe and find something worth stepping out for.</p><button class="btn btn-primary" data-open-composer>Share what's up <b>＋</b></button></div>
+              <div class="banner-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-sticker sticker-one">GOOD<br>VIBES</div><div class="art-sticker sticker-two">LEO! ✦</div><div class="art-spark">✳</div></div>
+            </section>
+            <section class="online-section">
+              <div class="section-heading"><div><p class="eyebrow">AROUND RIGHT NOW</p><h2>People online <span class="live-pill"><i></i> LIVE</span></h2></div><button class="link-button" data-view="discover">See everyone ↗</button></div>
+              <div class="online-row" id="onlinePeople"></div>
+            </section>
+            <section class="feed-section">
+              <div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>What's happening?</h2></div><button class="btn btn-outline btn-small" data-open-composer>＋ Create post</button></div>
+              <div class="feed-tabs"><button class="feed-tab active" data-filter="all">For you</button><button class="feed-tab" data-filter="plans">Plans</button><button class="feed-tab" data-filter="people">People</button></div>
+              <div id="feedList" class="feed-list"></div>
+            </section>
+          </div>
+
+          <div class="view" id="view-discover">
+            <div class="page-heading"><p class="eyebrow">FIND YOUR PEOPLE</p><h1>Discover <span>people.</span></h1><p class="muted">Meet adults who share your interests and energy.</p></div>
+            <div class="filter-bar"><input id="peopleSearch" placeholder="Search by name or interest..." /><select id="interestFilter"><option value="all">All interests</option><option>Music</option><option>Food</option><option>Travel</option><option>Sports</option><option>Art</option><option>Tech</option></select></div>
+            <div class="people-grid" id="peopleGrid"></div>
+          </div>
+
+          <div class="view" id="view-events">
+            <div class="page-heading"><p class="eyebrow">MAKE A PLAN</p><h1>Out there is <span>calling.</span></h1><p class="muted">Discover public events and group activities. Meet in public places and make your own safe travel plans.</p></div>
+            <div class="event-toolbar"><div class="feed-tabs"><button class="feed-tab active" data-event-filter="all">All plans</button><button class="feed-tab" data-event-filter="music">Music</button><button class="feed-tab" data-event-filter="food">Food</button><button class="feed-tab" data-event-filter="sports">Sports</button></div><button class="btn btn-primary btn-small" id="createEventBtn">＋ Create a plan</button></div>
+            <div class="events-grid" id="eventsGrid"></div>
+          </div>
+
+          <div class="view" id="view-messages">
+            <div class="page-heading"><p class="eyebrow">KEEP THE CONVERSATION GOING</p><h1>Your <span>messages.</span></h1><p class="muted">A demo inbox is shown here. Real private messaging needs a secure backend.</p></div>
+            <div class="messages-layout"><div class="conversation-list" id="conversationList"></div><div class="chat-panel"><div class="chat-empty"><div class="empty-icon">✉</div><h3>Your conversations live here</h3><p class="muted">Choose a conversation to preview the chat experience.</p></div></div></div>
+          </div>
+
+          <div class="view" id="view-saved">
+            <div class="page-heading"><p class="eyebrow">KEEP IT CLOSE</p><h1>Your <span>saved posts.</span></h1></div><div id="savedList" class="feed-list"></div>
+          </div>
+
+          <div class="view" id="view-profile">
+            <div class="page-heading"><p class="eyebrow">YOUR CORNER OF THE COMMUNITY</p><h1>My <span>profile.</span></h1></div>
+            <div class="profile-card"><div class="profile-cover"></div><div class="profile-details"><div class="avatar avatar-xl avatar-orange">BI</div><div class="profile-info"><h2 id="profileDisplayName">Ben Israel</h2><p class="muted">Nairobi, Kenya · Community member</p><p id="profileBio">Here for good conversations, new connections and memorable experiences.</p></div><button class="btn btn-outline btn-small" id="editProfileBtn">Edit profile</button></div><div class="profile-stats"><div><b>0</b><span>Connections</span></div><div><b id="profilePostCount">0</b><span>Posts</span></div><div><b>18+</b><span>Community</span></div></div></div>
+            <div class="card"><h3>My interests</h3><div class="tag-list"><span>Music</span><span>Food</span><span>Tech</span><span>Travel</span></div></div>
+          </div>
+
+          <div class="view" id="view-settings">
+            <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT, YOUR RULES</p><h1>Settings & <span>safety.</span></h1></div>
+            <div class="settings-list">
+              <div class="setting-item"><div><b>Privacy & visibility</b><p class="muted">Choose what other members can see.</p></div><button class="btn btn-outline btn-small" data-toast="Privacy settings are available in the production setup.">Manage</button></div>
+              <div class="setting-item"><div><b>Blocked accounts</b><p class="muted">Manage accounts you have blocked.</p></div><button class="btn btn-outline btn-small" data-toast="No blocked accounts in this demo.">View</button></div>
+              <div class="setting-item"><div><b>Community guidelines</b><p class="muted">Be respectful. No harassment, scams or unwanted contact.</p></div><button class="btn btn-outline btn-small" id="guidelinesBtn">Read</button></div>
+              <div class="setting-item"><div><b>Report a safety concern</b><p class="muted">Tell the moderation team about an issue.</p></div><button class="btn btn-outline btn-small" id="reportBtn">Report</button></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-rail">
+          <div class="rail-card profile-rail"><div class="rail-profile-top"><div class="avatar avatar-orange">BI</div><span class="online-status"><i></i> Online</span></div><h3 id="railName">Ben Israel</h3><p class="muted">Nairobi, Kenya</p><button class="btn btn-outline btn-wide" data-view="profile">View my profile</button></div>
+          <div class="rail-card"><div class="rail-heading"><h3>Trending interests</h3><span>✦</span></div><div class="trend"><span class="trend-icon">♫</span><div><b>#LiveMusic</b><small>Music & culture</small></div></div><div class="trend"><span class="trend-icon">✈</span><div><b>#WeekendExplore</b><small>Explore together</small></div></div><div class="trend"><span class="trend-icon">⚽</span><div><b>#GameOn</b><small>Sports & games</small></div></div></div>
+          <div class="rail-card"><div class="rail-heading"><h3>Community note</h3><span>♡</span></div><p class="rail-note">Good energy starts with respect. Meet in public, protect your personal information and report anything that feels unsafe.</p><button class="link-button" id="safetyLearnMore">Safety tips ↗</button></div>
+          <div class="rail-footer">About · Guidelines · Privacy<br>© 2026 TUKATE LEO</div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="composerModal">
+    <div class="modal"><div class="modal-header"><div><p class="eyebrow">LET THE COMMUNITY KNOW</p><h2>Create a post</h2></div><button class="icon-btn close-modal" aria-label="Close">×</button></div>
+      <form id="postForm"><label>What's on your mind?<textarea id="postText" required maxlength="500" placeholder="Share a thought, an idea or a plan..."></textarea></label><div class="form-row"><label>Post type<select id="postType"><option value="people">Just sharing</option><option value="plans">Looking for company</option></select></label><label>Interest<select id="postInterest"><option>General</option><option>Music</option><option>Food</option><option>Travel</option><option>Sports</option><option>Art</option><option>Tech</option></select></label></div><label>Area (optional)<input id="postLocation" placeholder="e.g. Westlands, Nairobi"></label><button class="btn btn-primary btn-wide" type="submit">Publish post ↗</button></form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal"><div class="modal-header"><div><p class="eyebrow">BRING PEOPLE TOGETHER</p><h2>Create a plan</h2></div><button class="icon-btn close-modal" aria-label="Close">×</button></div>
+      <form id="eventForm"><label>Plan title<input id="eventTitle" required maxlength="70" placeholder="e.g. Saturday board games"></label><label>Description<textarea id="eventDescription" required maxlength="300" placeholder="What's the plan?"></textarea></label><div class="form-row"><label>Category<select id="eventCategory"><option value="music">Music</option><option value="food">Food</option><option value="sports">Sports & games</option><option value="explore">Explore</option><option value="culture">Culture & art</option></select></label><label>Date<input id="eventDate" type="date" required></label></div><label>Public venue / area<input id="eventVenue" required placeholder="Name of public venue or area"></label><button class="btn btn-primary btn-wide" type="submit">Publish plan ↗</button></form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="simpleModal"><div class="modal"><div class="modal-header"><h2 id="simpleModalTitle">Notice</h2><button class="icon-btn close-modal">×</button></div><div id="simpleModalBody" class="modal-copy"></div><button class="btn btn-primary btn-wide close-modal">Got it</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
